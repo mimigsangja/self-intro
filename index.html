@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>임가연 | 보안과 수학, 그리고 별</title>
+<meta name="description" content="보안과 수학을 전공하고, 밤하늘의 별을 기록하는 대학생 임가연의 자기소개 페이지입니다." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --navy: #14213d;
+    --muted: #4a5573;
+    --orange: #c8501a;
+    --orange-soft: #fdf1ea;
+    --line: #e4e7ee;
+    --surface: #f6f7fa;
+    --radius: 16px;
+    --header-h: 64px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+    color: var(--navy);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img, svg { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  section { scroll-margin-top: var(--header-h); }
+  .skip { position: absolute; left: -9999px; top: 0; }
+  .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; }
+
+  /* Header */
+  header.site {
+    position: fixed; inset: 0 0 auto 0; height: var(--header-h); z-index: 50;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-weight: 800; text-decoration: none; font-size: 18px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  nav.primary ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+  nav.primary a {
+    display: block; padding: 8px 12px; border-radius: 999px; text-decoration: none;
+    font-size: 15px; font-weight: 600; color: var(--muted);
+  }
+  nav.primary a:hover, nav.primary a.active { color: var(--navy); background: var(--orange-soft); }
+  nav.primary a.active { color: var(--orange); }
+  .menu-btn {
+    display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); color: var(--navy); cursor: pointer; align-items: center; justify-content: center;
+  }
+  .menu-btn svg { width: 22px; height: 22px; }
+  @media (max-width: 820px) {
+    .menu-btn { display: inline-flex; }
+    nav.primary {
+      position: fixed; top: var(--header-h); left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      box-shadow: 0 12px 24px rgba(20,33,61,.08);
+      display: none;
+    }
+    nav.primary.open { display: block; }
+    nav.primary ul { flex-direction: column; padding: 8px 12px 16px; gap: 2px; }
+    nav.primary a { padding: 12px 14px; border-radius: 10px; font-size: 16px; }
+  }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: calc(var(--header-h) + 72px) 0 96px; border-bottom: 1px solid var(--line); }
+  .hero .constellation { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero .constellation line { stroke: var(--navy); stroke-opacity: .14; stroke-width: 1; }
+  .hero .constellation circle { fill: var(--navy); fill-opacity: .28; }
+  .hero .constellation circle.bright { fill: var(--orange); fill-opacity: .55; }
+  .hero-inner { position: relative; max-width: 720px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--orange); letter-spacing: .02em; margin: 0 0 20px; }
+  .hero h1 { font-size: clamp(40px, 9vw, 72px); line-height: 1.1; margin: 0 0 20px; letter-spacing: -0.03em; font-weight: 800; }
+  .hero p.lead { font-size: clamp(18px, 3.4vw, 22px); line-height: 1.55; color: var(--muted); margin: 0 0 36px; text-wrap: pretty; }
+  .hero p.lead strong { color: var(--navy); font-weight: 700; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 16px;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; font-family: inherit;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: #a9420f; }
+  .btn-outline { background: var(--bg); color: var(--navy); border-color: var(--navy); }
+  .btn-outline:hover { background: var(--surface); }
+
+  /* Sections */
+  .section { padding: 96px 0; }
+  .section.alt { background: var(--surface); }
+  .section-head { margin-bottom: 40px; }
+  .section-label { font-size: 14px; font-weight: 700; color: var(--orange); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  .section-head h2 { font-size: clamp(28px, 5vw, 38px); line-height: 1.25; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  .card h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); }
+
+  /* About */
+  .about-top { display: grid; gap: 20px; grid-template-columns: 1fr; margin-bottom: 20px; }
+  @media (min-width: 900px) { .about-top { grid-template-columns: 1.1fr 1fr; } }
+  .affil { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 4px; }
+  .affil-main { font-size: 22px; font-weight: 800; margin: 0 0 20px; line-height: 1.4; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .tags li { background: var(--orange-soft); color: var(--orange); font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+  .quote-block { display: flex; flex-direction: column; gap: 20px; }
+  .quote-block dt { font-size: 14px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  .quote-block dd { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.55; color: var(--navy); }
+  .interest-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--orange-soft); color: var(--orange); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .interest-icon svg { width: 22px; height: 22px; }
+
+  /* Projects */
+  .project-card {
+    display: flex; flex-direction: column; gap: 16px; text-decoration: none; padding: 32px;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .project-card:hover { border-color: var(--orange); box-shadow: 0 12px 32px rgba(20,33,61,.08); transform: translateY(-2px); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; }
+  .meta span { padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+  .meta span.hl { background: var(--orange-soft); color: var(--orange); }
+  .project-card h3 { font-size: 26px; margin: 0; }
+  .more { margin-top: auto; font-weight: 700; color: var(--orange); display: inline-flex; align-items: center; gap: 6px; }
+  .details { margin-top: 48px; display: flex; flex-direction: column; gap: 20px; }
+  .detail { scroll-margin-top: calc(var(--header-h) + 16px); padding: 32px; }
+  .detail h3 { font-size: 22px; margin-bottom: 20px; }
+  .detail dl { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 24px; }
+  @media (min-width: 640px) { .detail dl { grid-template-columns: 120px 1fr; gap: 16px 24px; } }
+  .detail dt { font-weight: 700; font-size: 15px; color: var(--orange); }
+  .detail dd { margin: 0; color: var(--navy); }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .text-link { font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Activities */
+  .activity h3 { font-size: 18px; }
+  .activity .when { font-size: 14px; font-weight: 700; color: var(--orange); margin: 0 0 8px; }
+  .activity .ext { margin-top: 16px; }
+  .link-inline { color: var(--orange); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .link-inline:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .link-inline svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* Skills */
+  .skills { display: flex; flex-direction: column; }
+  .skill-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .skill-row:last-child { border-bottom: 1px solid var(--line); }
+  @media (min-width: 720px) { .skill-row { grid-template-columns: 180px 1fr; gap: 24px; } }
+  .skill-row h3 { margin: 0; font-size: 17px; }
+  .skill-row ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .skill-row li { color: var(--muted); }
+  .skill-row li b { color: var(--navy); font-weight: 700; }
+  .chips { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 8px !important; }
+  .chips li { border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 15px; color: var(--navy); background: var(--bg); }
+
+  /* Hobbies */
+  .hobby .since { display: inline-block; font-size: 13px; font-weight: 700; color: var(--orange); background: var(--orange-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .hobby p + p { margin-top: 10px; }
+  .hobby .links { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+
+  /* Contact */
+  .contact { background: var(--navy); color: #fff; }
+  .contact .section-label { color: #ffb48a; }
+  .contact .section-head p { color: #c9d0e0; margin: 12px 0 0; font-size: 18px; }
+  .contact-list { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .contact-list { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  .contact-item {
+    display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: var(--radius);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); color: #fff;
+    text-decoration: none; text-align: left; font: inherit; cursor: pointer; width: 100%;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .contact-item:hover { background: rgba(255,255,255,.1); border-color: #ffb48a; }
+  .contact-item .k { font-size: 14px; font-weight: 700; color: #ffb48a; }
+  .contact-item .v { font-size: 17px; font-weight: 700; word-break: break-all; }
+  .contact-item .hint { font-size: 14px; color: #c9d0e0; }
+  .copied { color: #ffd2b8 !important; }
+
+  footer { background: var(--navy); color: #aab3c8; border-top: 1px solid rgba(255,255,255,.12); padding: 24px 0; font-size: 14px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="맨 위로 이동"><span class="brand-dot" aria-hidden="true"></span>임가연</a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="ic-open" d="M4 7h16M4 12h16M4 17h16"/><path class="ic-close" d="M6 6l12 12M18 6L6 18" style="display:none"/></svg>
+    </button>
+    <nav class="primary" id="primary-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#life">Life</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <svg class="constellation" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g>
+        <line x1="760" y1="110" x2="860" y2="170"/>
+        <line x1="860" y1="170" x2="960" y2="140"/>
+        <line x1="960" y1="140" x2="1060" y2="210"/>
+        <line x1="860" y1="170" x2="900" y2="290"/>
+        <line x1="900" y1="290" x2="1010" y2="340"/>
+        <line x1="900" y1="290" x2="820" y2="390"/>
+        <line x1="1010" y1="340" x2="1100" y2="440"/>
+        <line x1="120" y1="470" x2="210" y2="520"/>
+        <line x1="210" y1="520" x2="300" y2="490"/>
+        <line x1="40" y1="80" x2="110" y2="130"/>
+      </g>
+      <g>
+        <circle cx="760" cy="110" r="2.5"/>
+        <circle cx="860" cy="170" r="3.5" class="bright"/>
+        <circle cx="960" cy="140" r="2.5"/>
+        <circle cx="1060" cy="210" r="3"/>
+        <circle cx="900" cy="290" r="4" class="bright"/>
+        <circle cx="1010" cy="340" r="2.5"/>
+        <circle cx="820" cy="390" r="2.5"/>
+        <circle cx="1100" cy="440" r="3"/>
+        <circle cx="120" cy="470" r="2"/>
+        <circle cx="210" cy="520" r="3" class="bright"/>
+        <circle cx="300" cy="490" r="2"/>
+        <circle cx="40" cy="80" r="2"/>
+        <circle cx="110" cy="130" r="2.5"/>
+        <circle cx="640" cy="60" r="1.5"/>
+        <circle cx="1150" cy="90" r="1.5"/>
+        <circle cx="700" cy="520" r="1.5"/>
+        <circle cx="480" cy="40" r="1.5"/>
+        <circle cx="1140" cy="560" r="1.5"/>
+      </g>
+    </svg>
+    <div class="container">
+      <div class="hero-inner">
+        <p class="eyebrow">Cyber Security × Mathematics × Astronomy</p>
+        <h1 id="hero-title">임가연</h1>
+        <p class="lead"><strong>보안과 수학</strong>을 전공하고, <strong>밤하늘의 별</strong>을 기록하는 대학생 임가연입니다.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects" aria-label="프로젝트 섹션으로 이동">프로젝트 보기</a>
+          <a class="btn btn-outline" href="#contact" aria-label="연락처 섹션으로 이동">연락하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">About</p>
+        <h2 id="about-title">모르는 것을 두려워하지 않는 사람</h2>
+      </div>
+      <div class="about-top">
+        <div class="card reveal">
+          <p class="affil">서울여자대학교 지능정보보호학부</p>
+          <p class="affil-main">사이버보안 &amp; 수학 (복수전공)</p>
+          <ul class="tags" aria-label="키워드">
+            <li>#유연한_대처</li>
+            <li>#커뮤니케이션</li>
+            <li>#빠른_흡수력</li>
+            <li>#실행력</li>
+          </ul>
+        </div>
+        <dl class="card quote-block reveal">
+          <div>
+            <dt>가치관</dt>
+            <dd>“모르는 것을 두려워하지 않고, 유연하게 대안을 찾습니다.”</dd>
+          </div>
+          <div>
+            <dt>목표</dt>
+            <dd>“수학적 논리와 IT보안의 기본기를 다져, 어떤 환경에서도 빠르게 해법을 찾는 사람으로 성장하는 것.”</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="interest-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>네트워크 보안</h3>
+          <p>네트워크 공격 기법과 대응 방안</p>
+        </article>
+        <article class="card reveal">
+          <div class="interest-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <h3>수학</h3>
+          <p>암호학, 정수론</p>
+        </article>
+        <article class="card reveal">
+          <div class="interest-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3z"/></svg>
+          </div>
+          <h3>천문</h3>
+          <p>천체관측, 천체사진</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section alt" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Projects</p>
+        <h2 id="projects-title">함께 만든 결과물</h2>
+      </div>
+      <div class="grid grid-2">
+        <a class="card project-card reveal" href="#project-loopdos" aria-label="Loop DoS 분석 프로젝트 상세 설명으로 이동">
+          <div class="meta"><span class="hl">2026</span><span>팀 프로젝트</span></div>
+          <h3>Loop DoS 분석</h3>
+          <p>Loop DoS 공격 기술과 관련 논문을 분석하고 대응 방안을 조사해 발표했습니다.</p>
+          <span class="more" aria-hidden="true">자세히 보기 ↓</span>
+        </a>
+        <a class="card project-card reveal" href="#project-python" aria-label="파이썬 스터디 상세 설명으로 이동">
+          <div class="meta"><span class="hl">2025</span><span>조장</span></div>
+          <h3>파이썬 스터디</h3>
+          <p>짧은 기간에 많은 문제를 푸는 파이썬 스터디의 조장을 맡았습니다.</p>
+          <span class="more" aria-hidden="true">자세히 보기 ↓</span>
+        </a>
+      </div>
+
+      <div class="details">
+        <article class="card detail reveal" id="project-loopdos" aria-labelledby="loopdos-title">
+          <div class="meta" style="margin-bottom:12px"><span class="hl">2026</span><span>팀 프로젝트</span></div>
+          <h3 id="loopdos-title">Loop DoS 분석</h3>
+          <dl>
+            <dt>요약</dt>
+            <dd>Loop DoS 공격 기술과 관련 논문을 분석하고 대응 방안을 조사해 발표했습니다.</dd>
+            <dt>내 역할</dt>
+            <dd>일정과 역할 배분, 자료 조사, 논문의 수학적 내용 분석, 공격 기법 실습</dd>
+            <dt>배운 점</dt>
+            <dd>완성도만큼 팀원들의 피로도를 줄이는 것도 리더의 중요한 자질임을 배웠습니다.</dd>
+          </dl>
+          <div class="detail-actions">
+            <a class="btn btn-primary" href="https://www.canva.com/design/DAHb6BD2Foc/XAI7J-Al2c_Ab86KWWOZDw" target="_blank" rel="noopener noreferrer" aria-label="Loop DoS 분석 발표 자료 보기 (새 탭에서 열림)">발표 자료 보기 ↗</a>
+            <a class="text-link" href="#projects">프로젝트 목록으로</a>
+          </div>
+        </article>
+
+        <article class="card detail reveal" id="project-python" aria-labelledby="python-title">
+          <div class="meta" style="margin-bottom:12px"><span class="hl">2025</span><span>조장</span></div>
+          <h3 id="python-title">파이썬 스터디</h3>
+          <dl>
+            <dt>요약</dt>
+            <dd>짧은 기간에 많은 문제를 푸는 파이썬 스터디의 조장을 맡았습니다.</dd>
+            <dt>내 역할</dt>
+            <dd>변수를 고려한 시간 계획 수립, 팀원 독려</dd>
+            <dt>결과</dt>
+            <dd>기간 내에 스터디를 완주했습니다.</dd>
+          </dl>
+          <div class="detail-actions">
+            <a class="btn btn-primary" href="https://app.notion.com/p/2eb6a7c8a4fe80b6800ee77e7e1da8b7" target="_blank" rel="noopener noreferrer" aria-label="파이썬 스터디 활동 보고서 보기 (새 탭에서 열림)">활동 보고서 보기 ↗</a>
+            <a class="text-link" href="#projects">프로젝트 목록으로</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities -->
+  <section class="section" id="activities" aria-labelledby="activities-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Activities</p>
+        <h2 id="activities-title">현장에서 배운 것들</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card activity reveal">
+          <p class="when">2026 · 한국아마추어천문학회</p>
+          <h3>천문지도사 3급 연수</h3>
+          <p>월 1회, 1년간의 연수를 마쳤습니다. 교통이 불편한 관측지는 카풀과 대중교통으로 해결하며, 변수를 예방하고 침착하게 대응하는 법을 배웠습니다.</p>
+        </article>
+        <article class="card activity reveal">
+          <p class="when">천체관측 동아리 별빛</p>
+          <h3>별빛 천문 발표</h3>
+          <p>천체관측 동아리 별빛에서 천문 주제로 발표했습니다.</p>
+          <div class="ext">
+            <a class="link-inline" href="https://docs.google.com/presentation/d/1eE5PC_WgoSEKOZuIAa-yG86DvZmb4TrP/edit?usp=sharing&amp;ouid=110888067177955950502&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer" aria-label="별빛 천문 발표 자료 보기 (새 탭에서 열림)">발표 자료 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+        <article class="card activity reveal">
+          <p class="when">국민참여위원회 미래 대입 제도 숙의 토론회 · 인천, 광주</p>
+          <h3>빠띠 퍼실리테이터</h3>
+          <p>참여자 의견을 정리·기록하고 발언 기회가 균등하도록 조율했습니다.</p>
+        </article>
+        <article class="card activity reveal">
+          <p class="when">대전시청 토지정보과 · 1개월</p>
+          <h3>대전시청 아르바이트</h3>
+          <p>서류와 면접을 거쳐 선발되어 토지정보과에서 1개월간 사무 업무를 보조했습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section alt" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Skills</p>
+        <h2 id="skills-title">할 수 있는 것, 배우고 있는 것</h2>
+      </div>
+      <div class="skills reveal">
+        <div class="skill-row">
+          <h3>프로그래밍</h3>
+          <ul>
+            <li><b>C++</b> — 과제 제작 2회</li>
+            <li><b>Python</b> — 시뮬레이션 등 제작 경험</li>
+            <li><b>C · Java · JavaScript</b> — 기초 문법 학습 완료</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3>프로그램</h3>
+          <ul><li><b>SPSS</b> — 기초 사용법 학습 완료</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>외국어</h3>
+          <ul>
+            <li><b>영어</b> — 토익 725</li>
+            <li><b>일본어</b> — 듣기, 간단한 말하기</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3>자격증</h3>
+          <ul><li><b>천문지도사 3급</b></li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>현재 준비하는 것</h3>
+          <ul class="chips">
+            <li>정보처리기사</li>
+            <li>정보보안기사</li>
+            <li>토플</li>
+            <li>영어 말하기</li>
+            <li>중국어</li>
+            <li>사회조사분석사</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Life -->
+  <section class="section" id="life" aria-labelledby="life-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Life &amp; Hobbies</p>
+        <h2 id="life-title">강의실 밖의 임가연</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card hobby reveal">
+          <span class="since">2025~</span>
+          <h3>천문</h3>
+          <p>별이 잘 보이는 곳을 찾아가 안시 관측과 사진 촬영을 즐깁니다.</p>
+          <p>약 20명이 참여한 천체 관측회를 계획하고 진행했습니다.</p>
+          <div class="links">
+            <a class="link-inline" href="https://www.starrylight.kr/" target="_blank" rel="noopener noreferrer" aria-label="연합동아리 별빛 웹사이트 (새 탭에서 열림)">연합동아리 별빛
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="link-inline" href="https://www.kaas.or.kr/" target="_blank" rel="noopener noreferrer" aria-label="한국아마추어천문학회 웹사이트 (새 탭에서 열림)">한국아마추어천문학회 정회원
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+        <article class="card hobby reveal">
+          <span class="since">2020~</span>
+          <h3>TRPG &amp; 보드게임</h3>
+          <p>인원 모집부터 일정 조율, 룰 소개, 진행까지 맡습니다.</p>
+          <p>국내에 없는 게임은 직접 번역하거나 창작합니다.</p>
+        </article>
+        <article class="card hobby reveal">
+          <span class="since">2024~</span>
+          <h3>물리학</h3>
+          <p>수학을 전공하며 물리학은 취미로 공부합니다.</p>
+        </article>
+        <article class="card hobby reveal">
+          <h3>독서 &amp; 영화 감상</h3>
+          <p>책을 읽고 다양한 시각으로 비평하고, 영화는 연출을 분석하며 봅니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Contact</p>
+        <h2 id="contact-title">함께 이야기 나눠요</h2>
+        <p>프로젝트, 스터디, 관측회 모두 편하게 연락 주세요.</p>
+      </div>
+      <div class="contact-list">
+        <button class="contact-item reveal" type="button" id="copy-email" data-email="mimigsangja@gmail.com" aria-label="이메일 주소 mimigsangja@gmail.com 복사하기">
+          <span class="k">이메일</span>
+          <span class="v">mimigsangja@gmail.com</span>
+          <span class="hint" id="copy-hint">클릭하면 주소가 복사됩니다</span>
+        </button>
+        <a class="contact-item reveal" href="https://github.com/mimigsangja" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 mimigsangja (새 탭에서 열림)">
+          <span class="k">GitHub</span>
+          <span class="v">github.com/mimigsangja</span>
+          <span class="hint">새 탭에서 열기 ↗</span>
+        </a>
+        <a class="contact-item reveal" href="https://note6534.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="티스토리 블로그 (새 탭에서 열림)">
+          <span class="k">티스토리</span>
+          <span class="v">note6534.tistory.com</span>
+          <span class="hint">새 탭에서 열기 ↗</span>
+        </a>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 임가연 · 보안과 수학, 그리고 별</div>
+</footer>
+
+<script>
+  (function () {
+    var header = document.querySelector('header.site');
+    var nav = document.getElementById('primary-nav');
+    var btn = document.querySelector('.menu-btn');
+    var icOpen = btn.querySelector('.ic-open');
+    var icClose = btn.querySelector('.ic-close');
+
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      icOpen.style.display = open ? 'none' : '';
+      icClose.style.display = open ? '' : 'none';
+    }
+    btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !header.contains(e.target)) setMenu(false);
+    });
+
+    // In-page links: smooth scroll without changing the frame URL
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').slice(1);
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        setMenu(false);
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+    });
+
+    // Active menu item
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function updateActive() {
+      var y = window.scrollY + 100;
+      var current = -1;
+      sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+      links.forEach(function (l, i) {
+        l.classList.toggle('active', i === current);
+        if (i === current) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+
+    // Reveal
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // Email copy
+    var copyBtn = document.getElementById('copy-email');
+    var hint = document.getElementById('copy-hint');
+    var status = document.getElementById('copy-status');
+    var timer;
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function showResult(ok) {
+      hint.textContent = ok ? '복사되었습니다' : '복사에 실패했어요. 주소를 직접 선택해 주세요';
+      hint.classList.toggle('copied', ok);
+      status.textContent = ok ? '이메일 주소가 복사되었습니다' : '복사에 실패했습니다';
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        hint.textContent = '클릭하면 주소가 복사됩니다';
+        hint.classList.remove('copied');
+        status.textContent = '';
+      }, 2500);
+    }
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () { showResult(true); }, function () { showResult(fallbackCopy(email)); });
+      } else {
+        showResult(fallbackCopy(email));
+      }
+    });
+  })();
+</script>
+</body>
+</html>
